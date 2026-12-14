@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة مستر جورجيوس • منصة الشباب</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --bg-card-2: #172033;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.14), transparent 36%),
+        var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* شريط علوي */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .top-teacher-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #172033;
+      border: 2.5px solid var(--gold);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .youth-tag {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .session-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      display: none;
+      padding-top: 22px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .top-banner {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(23, 32, 51, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .banner-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #172033;
+      border: 2.5px solid var(--gold);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .banner-titles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-main-title {
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-weight: 900;
+    }
+
+    .youth-badge-lg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .link-box {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .platform-url-chip {
+      background: var(--bg-dark);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(23, 32, 51, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #fb923c);
+      color: #111827;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .teacher-avatar-box {
+      background: linear-gradient(180deg, #131c31 0%, #0b101d 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .teacher-svg {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .teacher-name-tag {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .teacher-role-tag {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .narrow-card {
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .has-eye {
+      padding-left: 44px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--gold);
+    }
+
+    .eye-btn {
+      position: absolute;
+      left: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    .ok { color: #6ee7b7; }
+    .err { color: #fca5a5; }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .preview-card {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .preview-label {
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .item-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .questions-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(9, 13, 22, 0.65);
+      border-right: 3px solid var(--gold);
+      white-space: pre-line;
+      font-size: 0.92rem;
+    }
+
+    .imgs-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .imgs-row img {
+      max-width: 240px;
+      max-height: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .imgs-row img:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+
+    .badge-eval {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .page-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* عارض الصور للتنقل بين الصور */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .lightbox-close {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 14px;
+      object-fit: contain;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .nav-arrow-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="openPage('homePage')">
+        <svg class="top-teacher-img" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="صورة مستر جورجيوس بالنظارة السوداء">
+          <defs>
+            <clipPath id="clipNavAvatar">
+              <circle cx="80" cy="80" r="72" />
+            </clipPath>
+          </defs>
+          <circle cx="80" cy="80" r="74" fill="#172033" stroke="#f59e0b" stroke-width="2.5" />
+          <g clip-path="url(#clipNavAvatar)">
+            <path d="M35 148 Q42 116 80 116 Q118 116 125 148 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2" />
+            <polygon points="80,118 72,135 80,148 88,135" fill="#f59e0b" />
+            <ellipse cx="80" cy="76" rx="35" ry="39" fill="#f1c29b" />
+            <ellipse cx="65" cy="52" rx="11" ry="5" transform="rotate(-16 65 52)" fill="#ffe6ce" opacity="0.75" />
+            <ellipse cx="44" cy="78" rx="6" ry="10" fill="#e5b088" />
+            <ellipse cx="116" cy="78" rx="6" ry="10" fill="#e5b088" />
+            <path d="M52 63 Q63 59 73 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M87 63 Q97 59 108 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="63" cy="74" r="3.4" fill="#090d16" />
+            <circle cx="97" cy="74" r="3.4" fill="#090d16" />
+            <rect x="48" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+            <rect x="84" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+            <line x1="76" y1="74" x2="84" y2="74" stroke="#05080f" stroke-width="3.6" />
+            <line x1="44" y1="73" x2="48" y2="73" stroke="#05080f" stroke-width="3" />
+            <line x1="112" y1="73" x2="116" y2="73" stroke="#05080f" stroke-width="3" />
+            <line x1="54" y1="68" x2="59" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+            <line x1="90" y1="68" x2="95" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+            <path d="M67 95 Q80 105 93 95" fill="none" stroke="#5c2d16" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">منصة مستر جورجيوس</span>
+            <span class="youth-tag">منصة الشباب</span>
+          </div>
+          <div class="brand-sub">رياضيات • تكليفات بالصور • تسليم بالصور</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-page="homePage" onclick="openPage('homePage')">الرئيسية</button>
+        <button class="nav-btn" data-page="studentLoginPage" onclick="openPage('studentLoginPage')">تسجيل طالب</button>
+        <button class="nav-btn" data-page="studentRegisterPage" onclick="openPage('studentRegisterPage')">تسجيل كطالب جديد</button>
+        <button class="nav-btn" data-page="teacherLoginPage" onclick="openPage('teacherLoginPage')">تسجيل كمدرس</button>
+      </nav>
+
+      <div id="sessionBar" class="session-box"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بانر علوي فيه صورة المستر بالنظارة السوداء ولينك المنصة -->
+    <div class="top-banner">
+      <div class="banner-left">
+        <svg class="banner-avatar" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="مستر جورجيوس بالنظارة السوداء">
+          <defs>
+            <clipPath id="clipBannerAvatar">
+              <circle cx="80" cy="80" r="72" />
+            </clipPath>
+          </defs>
+          <circle cx="80" cy="80" r="74" fill="#172033" stroke="#f59e0b" stroke-width="2.5" />
+          <g clip-path="url(#clipBannerAvatar)">
+            <path d="M35 148 Q42 116 80 116 Q118 116 125 148 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2" />
+            <polygon points="80,118 72,135 80,148 88,135" fill="#f59e0b" />
+            <ellipse cx="80" cy="76" rx="35" ry="39" fill="#f1c29b" />
+            <ellipse cx="65" cy="52" rx="11" ry="5" transform="rotate(-16 65 52)" fill="#ffe6ce" opacity="0.75" />
+            <ellipse cx="44" cy="78" rx="6" ry="10" fill="#e5b088" />
+            <ellipse cx="116" cy="78" rx="6" ry="10" fill="#e5b088" />
+            <path d="M52 63 Q63 59 73 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M87 63 Q97 59 108 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="63" cy="74" r="3.4" fill="#090d16" />
+            <circle cx="97" cy="74" r="3.4" fill="#090d16" />
+            <rect x="48" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+            <rect x="84" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+            <line x1="76" y1="74" x2="84" y2="74" stroke="#05080f" stroke-width="3.6" />
+            <line x1="44" y1="73" x2="48" y2="73" stroke="#05080f" stroke-width="3" />
+            <line x1="112" y1="73" x2="116" y2="73" stroke="#05080f" stroke-width="3" />
+            <line x1="54" y1="68" x2="59" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+            <line x1="90" y1="68" x2="95" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+            <path d="M67 95 Q80 105 93 95" fill="none" stroke="#5c2d16" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div>
+          <div class="banner-titles">
+            <span class="banner-main-title">منصة مستر جورجيوس</span>
+            <span class="youth-badge-lg">منصة الشباب</span>
+          </div>
+          <div class="link-box">
+            <span class="muted">لينك المنصة:</span>
+            <a id="platformLinkAnchor" class="platform-url-chip" href="#" target="_blank" rel="noopener">جاري التحميل...</a>
+            <button type="button" class="copy-btn" onclick="copyPlatformLink()">نسخ اللينك</button>
+            <span id="copyLinkStatus" class="muted"></span>
+          </div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="openPage('studentLoginPage')">تسجيل طالب</button>
+        <button class="btn btn-gold" onclick="openPage('teacherLoginPage')">تسجيل كمدرس</button>
+      </div>
+    </div>
+
+    <!-- 1. الصفحة الرئيسية -->
+    <section id="homePage" class="page active">
+      <div class="hero-card">
+        <div>
+          <div class="pill">منصة مستر جورجيوس • منصة الشباب</div>
+          <h1>أهلاً بك في منصة مستر جورجيوس — منصة الشباب</h1>
+          <p>
+            مستر جورجيوس يرفع صور أسئلة التكليفات والطلاب يشوفوها بوضوح، يضغطوا على أي صورة لفتحها والتنقل بينها، ويعاينوا صور حلولهم قبل إرسالها.
+          </p>
+          <div class="action-row">
+            <button class="btn btn-primary" onclick="openPage('studentLoginPage')">تسجيل طالب</button>
+            <button class="btn btn-ghost" onclick="openPage('studentRegisterPage')">تسجيل كطالب جديد</button>
+            <button class="btn btn-gold" onclick="openPage('teacherLoginPage')">تسجيل كمدرس</button>
+          </div>
+        </div>
+
+        <div class="teacher-avatar-box">
+          <svg class="teacher-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="مستر جورجيوس بالنظارة السوداء">
+            <defs>
+              <clipPath id="clipHeroAvatar">
+                <circle cx="80" cy="80" r="72" />
+              </clipPath>
+            </defs>
+            <circle cx="80" cy="80" r="74" fill="#172033" stroke="#f59e0b" stroke-width="2.5" />
+            <g clip-path="url(#clipHeroAvatar)">
+              <path d="M35 148 Q42 116 80 116 Q118 116 125 148 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2" />
+              <polygon points="80,118 72,135 80,148 88,135" fill="#f59e0b" />
+              <ellipse cx="80" cy="76" rx="35" ry="39" fill="#f1c29b" />
+              <ellipse cx="65" cy="52" rx="11" ry="5" transform="rotate(-16 65 52)" fill="#ffe6ce" opacity="0.75" />
+              <ellipse cx="44" cy="78" rx="6" ry="10" fill="#e5b088" />
+              <ellipse cx="116" cy="78" rx="6" ry="10" fill="#e5b088" />
+              <path d="M52 63 Q63 59 73 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M87 63 Q97 59 108 63" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="63" cy="74" r="3.4" fill="#090d16" />
+              <circle cx="97" cy="74" r="3.4" fill="#090d16" />
+              <rect x="48" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+              <rect x="84" y="65" width="28" height="18" rx="5" fill="rgba(15, 23, 42, 0.25)" stroke="#05080f" stroke-width="3.6" />
+              <line x1="76" y1="74" x2="84" y2="74" stroke="#05080f" stroke-width="3.6" />
+              <line x1="44" y1="73" x2="48" y2="73" stroke="#05080f" stroke-width="3" />
+              <line x1="112" y1="73" x2="116" y2="73" stroke="#05080f" stroke-width="3" />
+              <line x1="54" y1="68" x2="59" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+              <line x1="90" y1="68" x2="95" y2="80" stroke="#ffffff" stroke-width="1.6" opacity="0.55" />
+              <path d="M67 95 Q80 105 93 95" fill="none" stroke="#5c2d16" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+          <div class="teacher-name-tag">مستر جورجيوس</div>
+          <div class="teacher-role-tag">معلم الرياضيات • منصة الشباب</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px;">
+        <div class="card">
+          <h3>تسجيل طالب</h3>
+          <p class="muted" style="margin-top:6px;">صفحة مستقلة لدخول الطالب لرؤية صور أسئلة التكليف وفتحها والتنقل بينها.</p>
+          <button class="btn btn-primary" style="margin-top:12px;" onclick="openPage('studentLoginPage')">فتح صفحة تسجيل طالب</button>
+        </div>
+        <div class="card">
+          <h3>تسجيل كطالب جديد</h3>
+          <p class="muted" style="margin-top:6px;">صفحة مستقلة لإنشاء حساب طالب جديد ثم الدخول به في أي وقت.</p>
+          <button class="btn btn-ghost" style="margin-top:12px;" onclick="openPage('studentRegisterPage')">فتح تسجيل طالب جديد</button>
+        </div>
+        <div class="card">
+          <h3>تسجيل كمدرس</h3>
+          <p class="muted" style="margin-top:6px;">صفحة مستقلة للمدرس لرفع صور أسئلة التكليف ومراجعة تسليمات الطلاب بالصور.</p>
+          <button class="btn btn-gold" style="margin-top:12px;" onclick="openPage('teacherLoginPage')">فتح صفحة المدرس</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة مستقلة: تسجيل طالب -->
+    <section id="studentLoginPage" class="page">
+      <div class="page-top-bar">
+        <h2>صفحة تسجيل دخول الطالب</h2>
+        <div class="action-row">
+          <button class="btn btn-ghost" onclick="openPage('studentRegisterPage')">تسجيل كطالب جديد</button>
+          <button class="btn btn-ghost" onclick="openPage('homePage')">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="card narrow-card">
+        <h3>دخول الطالب</h3>
+        <p class="muted">اكتب اسمك أو كودك وكلمة السر للدخول إلى صفحة التكليفات.</p>
+
+        <label for="stLoginName">اسم الطالب أو الكود</label>
+        <input id="stLoginName" type="text" placeholder="مثال: يوسف أيمن" />
+
+        <label for="stLoginPass">كلمة السر</label>
+        <div class="pass-wrap">
+          <input id="stLoginPass" class="has-eye" type="password" placeholder="اكتب كلمة السر" />
+          <button type="button" class="eye-btn" onclick="togglePass('stLoginPass', this)">👁️</button>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:14px; width:100%;" onclick="loginStudent()">دخول كطالب</button>
+        <div id="stLoginMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 3. صفحة مستقلة: تسجيل كطالب جديد -->
+    <section id="studentRegisterPage" class="page">
+      <div class="page-top-bar">
+        <h2>صفحة تسجيل كطالب جديد</h2>
+        <div class="action-row">
+          <button class="btn btn-ghost" onclick="openPage('studentLoginPage')">عندي حساب بالفعل</button>
+          <button class="btn btn-ghost" onclick="openPage('homePage')">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="card narrow-card">
+        <h3>إنشاء حساب طالب جديد</h3>
+        <p class="muted">سجّل بياناتك ثم ادخل بكلمة سرك في أي وقت.</p>
+
+        <label for="stRegName">اسم الطالب</label>
+        <input id="stRegName" type="text" placeholder="اكتب اسمك الكامل" />
+
+        <label for="stRegStage">المرحلة / الصف الدراسي</label>
+        <input id="stRegStage" type="text" placeholder="مثال: أولى ثانوي / أولى باكالوريا" />
+
+        <label for="stRegPass">كلمة السر</label>
+        <div class="pass-wrap">
+          <input id="stRegPass" class="has-eye" type="password" placeholder="اختر كلمة سر" />
+          <button type="button" class="eye-btn" onclick="togglePass('stRegPass', this)">👁️</button>
+        </div>
+
+        <button class="btn btn-gold" style="margin-top:14px; width:100%;" onclick="registerNewStudent()">تسجيل كطالب جديد</button>
+        <div id="stRegMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 4. صفحة مستقلة: تسجيل كمدرس -->
+    <section id="teacherLoginPage" class="page">
+      <div class="page-top-bar">
+        <h2>صفحة تسجيل دخول المدرس</h2>
+        <button class="btn btn-ghost" onclick="openPage('homePage')">العودة للرئيسية</button>
+      </div>
+
+      <div class="card narrow-card">
+        <h3>دخول المدرس</h3>
+        <p class="muted" id="teacherAuthSub">اكتب اسمك وكلمة السر الخاصة بالمدرس.</p>
+
+        <label for="trNameInput">اسم المدرس</label>
+        <input id="trNameInput" type="text" placeholder="مثال: مستر جورجيوس" />
+
+        <div id="trPassFieldGroup">
+          <label for="trPassInput">كلمة السر (تُحفظ مرة واحدة بس)</label>
+          <div class="pass-wrap">
+            <input id="trPassInput" class="has-eye" type="password" placeholder="اكتب كلمة السر" />
+            <button type="button" class="eye-btn" onclick="togglePass('trPassInput', this)">👁️</button>
+          </div>
+        </div>
+
+        <button id="trSubmitBtn" class="btn btn-gold" style="margin-top:14px; width:100%;" onclick="loginTeacher()">دخول كمدرس</button>
+        <div id="trLoginMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 5. صفحة لوحة الطالب -->
+    <section id="studentBoardPage" class="page">
+      <div class="page-top-bar">
+        <div>
+          <h2 id="stBoardTitle">بوابة الطالب</h2>
+          <p id="stBoardSub" class="muted"></p>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-ghost" onclick="openPage('studentRegisterPage')">تسجيل كطالب جديد</button>
+          <button class="logout-btn" onclick="logoutUser()">تسجيل خروج</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>صور وأسئلة التكليف التي أرسلها مستر جورجيوس</h3>
+          <p class="muted">اضغط على أي صورة لفتحها والتنقل بين صور التكليف.</p>
+          <div id="studentAssignmentsList"></div>
+        </div>
+
+        <div class="card">
+          <h3>تسليم حل التكليف بالصور</h3>
+          <p class="muted">اختر التكليف، ارفع صور حلك، وعاين الصور قبل الضغط على إرسال.</p>
+
+          <label for="subAssignSelect">اختر التكليف</label>
+          <select id="subAssignSelect"></select>
+
+          <label for="subTitleInput">عنوان التسليم</label>
+          <input id="subTitleInput" type="text" placeholder="مثال: حل تكليف المعادلات" />
+
+          <label for="subNotesInput">ملاحظات الطالب</label>
+          <textarea id="subNotesInput" rows="2" placeholder="اكتب ملاحظاتك على الحل..."></textarea>
+
+          <label for="subImagesInput">اختر صور الحل (يمكن اختيار أكثر من صورة)</label>
+          <input id="subImagesInput" type="file" accept="image/*" multiple onchange="previewSelectedImages('subImagesInput', 'selectedImagesPreview', 'solution')" />
+
+          <div id="selectedImagesPreview" class="preview-grid"></div>
+
+          <button class="btn btn-primary" style="margin-top:14px; width:100%;" onclick="submitAssignmentPhotos()">إرسال التكليف بعد المعاينة</button>
+          <div id="subMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>تسليماتي السابقة وتقييم المدرس</h3>
+        <div id="mySubmissionsList"></div>
+      </div>
+    </section>
+
+    <!-- 6. صفحة لوحة المدرس -->
+    <section id="teacherBoardPage" class="page">
+      <div class="page-top-bar">
+        <div>
+          <h2 id="trBoardTitle">لوحة مستر جورجيوس</h2>
+          <p id="trBoardSub" class="muted"></p>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">تسجيل خروج</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>نشر تكليف ورفع صور أسئلة التكليف للطلاب</h3>
+          <p class="muted">ارفع صورة أو أكثر لأسئلة التكليف واكتب العنوان أو أي ملاحظات.</p>
+
+          <label for="newAssignTitle">عنوان التكليف</label>
+          <input id="newAssignTitle" type="text" placeholder="مثال: تكليف رقم 1 - الهندسة" />
+
+          <label for="newAssignQuestions">نص أسئلة أو ملاحظات التكليف (اختياري إذا رفعت صوراً)</label>
+          <textarea id="newAssignQuestions" rows="3" placeholder="اكتب أي أسئلة إضافية أو تعليمات للطلاب..."></textarea>
+
+          <label for="newAssignImages">صور أسئلة التكليف (يمكن اختيار أكثر من صورة)</label>
+          <input id="newAssignImages" type="file" accept="image/*" multiple onchange="previewSelectedImages('newAssignImages', 'assignImagesPreview', 'question')" />
+
+          <div id="assignImagesPreview" class="preview-grid"></div>
+
+          <button id="publishAssignBtn" type="button" class="btn btn-gold" style="margin-top:14px; width:100%;" onclick="createAssignment()">نشر التكليف للطلاب</button>
+          <div id="assignMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>التكليفات وصور الأسئلة المنشورة للطلاب</h3>
+          <div id="teacherAssignmentsList"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>صور تسليمات الطلاب والتقييم</h3>
+        <div id="teacherSubmissionsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- عارض الصور للتنقل بين الصور -->
+  <div id="lightboxModal" class="lightbox-backdrop" onclick="handleLightboxBackdropClick(event)">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span id="lightboxCounter" class="lightbox-counter">صورة 1 من 1</span>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">إغلاق ✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" id="prevImgBtn" class="nav-arrow-btn" onclick="stepLightbox(-1)">‹ السابق</button>
+        <img id="lightboxImg" src="" alt="عرض صورة التكليف" />
+        <button type="button" id="nextImgBtn" class="nav-arrow-btn" onclick="stepLightbox(1)">التالي ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB = {
+      students: "mr_georgios_youth_v4_students",
+      teacherPass: "mr_georgios_youth_v4_teacher_pass",
+      teacherPassSaved: "mr_georgios_youth_v4_teacher_pass_saved",
+      teacherNameSaved: "mr_georgios_youth_v4_teacher_name_saved",
+      assignments: "mr_georgios_youth_v4_assignments",
+      submissions: "mr_georgios_youth_v4_submissions",
+      session: "mr_georgios_youth_v4_session"
+    };
+
+    const previewBuffers = {
+      question: [],
+      solution: []
+    };
+
+    const galleryStore = {};
+    let activeGalleryKey = "";
+    let activeGalleryIndex = 0;
+
+    function setupLinkAndFavicon() {
+      const svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="74" fill="#172033" stroke="#f59e0b" stroke-width="6"/><ellipse cx="80" cy="76" rx="35" ry="39" fill="#f1c29b"/><rect x="48" y="65" width="28" height="18" rx="5" fill="rgba(15,23,42,0.25)" stroke="#05080f" stroke-width="4"/><rect x="84" y="65" width="28" height="18" rx="5" fill="rgba(15,23,42,0.25)" stroke="#05080f" stroke-width="4"/><line x1="76" y1="74" x2="84" y2="74" stroke="#05080f" stroke-width="4"/><path d="M67 95 Q80 105 93 95" fill="none" stroke="#5c2d16" stroke-width="4" stroke-linecap="round"/></svg>`;
+      const fav = document.getElementById("dynamicFavicon");
+      if (fav) {
+        fav.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
+      }
+
+      const currentUrl = window.location.href && window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://youseffaymanyouseffayman097-maker.github.io/mr-georgios-math/";
+
+      const anchor = document.getElementById("platformLinkAnchor");
+      if (anchor) {
+        anchor.href = currentUrl;
+        anchor.textContent = currentUrl;
+      }
+    }
+
+    function openGallery(galleryKey, index) {
+      const imgs = galleryStore[galleryKey];
+      if (!imgs || !imgs.length) return;
+      activeGalleryKey = galleryKey;
+      activeGalleryIndex = Math.max(0, Math.min(index, imgs.length - 1));
+      updateLightboxUI();
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function stepLightbox(delta) {
+      const imgs = galleryStore[activeGalleryKey];
+      if (!imgs || !imgs.length) return;
+      const nextIdx = activeGalleryIndex + delta;
+      if (nextIdx < 0 || nextIdx >= imgs.length) return;
+      activeGalleryIndex = nextIdx;
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      const imgs = galleryStore[activeGalleryKey] || [];
+      if (!imgs.length) return;
+      document.getElementById("lightboxImg").src = imgs[activeGalleryIndex];
+      document.getElementById("lightboxCounter").textContent = `صورة ${activeGalleryIndex + 1} من ${imgs.length}`;
+      document.getElementById("prevImgBtn").disabled = activeGalleryIndex <= 0;
+      document.getElementById("nextImgBtn").disabled = activeGalleryIndex >= imgs.length - 1;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function handleLightboxBackdropClick(event) {
+      if (event.target.id === "lightboxModal") {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        stepLightbox(e.key === "ArrowLeft" ? 1 : -1);
+      }
+    });
+
+    function copyPlatformLink() {
+      const anchor = document.getElementById("platformLinkAnchor");
+      const status = document.getElementById("copyLinkStatus");
+      const url = anchor ? anchor.href : "";
+      if (!url) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          status.textContent = "تم النسخ";
+          setTimeout(() => { status.textContent = ""; }, 2000);
+        });
+      } else {
+        status.textContent = url;
+      }
+    }
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveData(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err };
+      }
+    }
+
+    function getSession() {
+      return loadData(DB.session, null);
+    }
+
+    function setSession(sess) {
+      saveData(DB.session, sess);
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁️";
+    }
+
+    function openPage(pageId) {
+      const sess = getSession();
+
+      if (pageId === "studentBoardPage" && (!sess || sess.role !== "student")) {
+        pageId = "studentLoginPage";
+      }
+      if (pageId === "teacherBoardPage" && (!sess || sess.role !== "teacher")) {
+        pageId = "teacherLoginPage";
+      }
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function registerNewStudent() {
+      const name = document.getElementById("stRegName").value.trim();
+      const stage = document.getElementById("stRegStage").value.trim() || "منصة الشباب";
+      const pass = document.getElementById("stRegPass").value;
+      const msg = document.getElementById("stRegMsg");
+
+      if (!name || !pass) {
+        msg.className = "msg err";
+        msg.textContent = "من فضلك اكتب اسم الطالب وكلمة السر.";
+        return;
+      }
+
+      const students = loadData(DB.students, []);
+      const newStudent = {
+        id: "ST-" + Date.now().toString().slice(-5),
+        name,
+        stage,
+        pass
+      };
+      students.push(newStudent);
+      saveData(DB.students, students);
+
+      setSession({
+        role: "student",
+        id: newStudent.id,
+        name: newStudent.name,
+        stage: newStudent.stage
+      });
+
+      msg.className = "msg ok";
+      msg.textContent = "تم تسجيل حسابك الجديد بنجاح.";
+      document.getElementById("stRegName").value = "";
+      document.getElementById("stRegStage").value = "";
+      document.getElementById("stRegPass").value = "";
+      openPage("studentBoardPage");
+    }
+
+    function loginStudent() {
+      const idOrName = document.getElementById("stLoginName").value.trim();
+      const pass = document.getElementById("stLoginPass").value;
+      const msg = document.getElementById("stLoginMsg");
+
+      if (!idOrName || !pass) {
+        msg.className = "msg err";
+        msg.textContent = "اكتب اسم الطالب أو الكود وكلمة السر.";
+        return;
+      }
+
+      const students = loadData(DB.students, []);
+      const found = students.find(
+        (s) => (s.name === idOrName || s.id === idOrName) && s.pass === pass
+      );
+
+      if (!found) {
+        msg.className = "msg err";
+        msg.textContent = "البيانات غير مطابقة لحساب مسجل. لو أول مرة اضغط «تسجيل كطالب جديد».";
+        return;
+      }
+
+      setSession({
+        role: "student",
+        id: found.id,
+        name: found.name,
+        stage: found.stage
+      });
+
+      msg.className = "msg ok";
+      msg.textContent = "تم تسجيل الدخول بنجاح.";
+      document.getElementById("stLoginPass").value = "";
+      openPage("studentBoardPage");
+    }
+
+    function loginTeacher() {
+      const alreadySaved = localStorage.getItem(DB.teacherPassSaved) === "true";
+      const savedName = localStorage.getItem(DB.teacherNameSaved) || "مستر جورجيوس";
+      const name = document.getElementById("trNameInput").value.trim() || savedName;
+      const pass = document.getElementById("trPassInput").value;
+      const msg = document.getElementById("trLoginMsg");
+
+      if (!alreadySaved) {
+        if (!pass) {
+          msg.className = "msg err";
+          msg.textContent = "اكتب كلمة السر ليتم حفظها مرة واحدة.";
+          return;
+        }
+        localStorage.setItem(DB.teacherPass, pass);
+        localStorage.setItem(DB.teacherPassSaved, "true");
+        localStorage.setItem(DB.teacherNameSaved, name);
+        setSession({ role: "teacher", name });
+        msg.className = "msg ok";
+        msg.textContent = "تم حفظ كلمة السر مرة واحدة ولن تحتاج لكتابتها مجدداً.";
+        document.getElementById("trPassInput").value = "";
+        openPage("teacherBoardPage");
+        return;
+      }
+
+      if (name) {
+        localStorage.setItem(DB.teacherNameSaved, name);
+      }
+      setSession({ role: "teacher", name });
+      msg.className = "msg ok";
+      msg.textContent = "تم دخول المدرس مباشرة.";
+      document.getElementById("trPassInput").value = "";
+      openPage("teacherBoardPage");
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(DB.session);
+      openPage("homePage");
+    }
+
+    /* ضغط وتصغير الصور تلقائياً لضمان الحفظ السريع والآمن حتى مع عدة صور */
+    function compressFileToDataUrl(file, maxDim = 1280, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function readFilesAsCompressedDataUrls(fileList) {
+      const files = Array.from(fileList || []);
+      const results = await Promise.all(files.map((file) => compressFileToDataUrl(file)));
+      return results.filter(Boolean);
+    }
+
+    async function previewSelectedImages(inputId, previewId, bufferKey) {
+      const fileInput = document.getElementById(inputId);
+      const previewBox = document.getElementById(previewId);
+      if (!fileInput.files || !fileInput.files.length) {
+        previewBuffers[bufferKey] = [];
+        previewBox.innerHTML = "";
+        return;
+      }
+
+      previewBox.innerHTML = `<div class="muted">جاري تجهيز الصور...</div>`;
+      const loaded = await readFilesAsCompressedDataUrls(fileInput.files);
+      previewBuffers[bufferKey] = loaded;
+
+      previewBox.innerHTML = loaded
+        .map(
+          (url, idx) => `
+            <div class="preview-card">
+              <img src="${url}" alt="معاينة صورة ${idx + 1}" />
+              <div class="preview-label">صورة ${idx + 1} جاهزة</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function createAssignment() {
+      const sess = getSession();
+      const msg = document.getElementById("assignMsg");
+      if (!sess || sess.role !== "teacher") {
+        msg.className = "msg err";
+        msg.textContent = "سجّل دخولك كمدرس أولاً لنشر التكليف.";
+        return;
+      }
+
+      const titleInput = document.getElementById("newAssignTitle");
+      const questionsInput = document.getElementById("newAssignQuestions");
+      const title = titleInput.value.trim() || "تكليف جديد من مستر جورجيوس";
+      const questions = questionsInput.value.trim();
+      const images = [...previewBuffers.question];
+
+      if (!questions && !images.length) {
+        msg.className = "msg err";
+        msg.textContent = "اختر صورة أو أكثر لأسئلة التكليف أو اكتب نص الأسئلة أولاً.";
+        return;
+      }
+
+      const list = loadData(DB.assignments, []);
+      list.unshift({
+        id: "AS-" + Date.now().toString().slice(-5),
+        title,
+        questions,
+        images,
+        teacherName: sess.name,
+        createdAt: new Date().toLocaleString("ar-EG")
+      });
+
+      const res = saveData(DB.assignments, list);
+      if (!res.ok) {
+        msg.className = "msg err";
+        msg.textContent = "مساحة التخزين ممتلئة؛ جرّب تقليل عدد الصور أو حجمها ثم اضغط نشر التكليف.";
+        return;
+      }
+
+      previewBuffers.question = [];
+      titleInput.value = "";
+      questionsInput.value = "";
+      document.getElementById("newAssignImages").value = "";
+      document.getElementById("assignImagesPreview").innerHTML = "";
+      msg.className = "msg ok";
+      msg.textContent = "تم نشر التكليف وصور الأسئلة للطلاب بنجاح.";
+      renderAll();
+    }
+
+    function submitAssignmentPhotos() {
+      const sess = getSession();
+      const msg = document.getElementById("subMsg");
+      if (!sess || sess.role !== "student") return;
+
+      const assignId = document.getElementById("subAssignSelect").value;
+      const assignments = loadData(DB.assignments, []);
+      const chosenAssign = assignments.find((a) => a.id === assignId);
+
+      const title =
+        document.getElementById("subTitleInput").value.trim() ||
+        (chosenAssign ? chosenAssign.title : "تسليم تكليف");
+      const notes = document.getElementById("subNotesInput").value.trim();
+
+      if (!previewBuffers.solution.length) {
+        msg.className = "msg err";
+        msg.textContent = "اختر صورة أو أكثر لحلك لمعاينتها أولاً ثم إرسالها.";
+        return;
+      }
+
+      const subs = loadData(DB.submissions, []);
+      subs.unshift({
+        id: "SUB-" + Date.now(),
+        studentId: sess.id,
+        studentName: sess.name,
+        assignId: assignId || "",
+        assignTitle: chosenAssign ? chosenAssign.title : title,
+        title,
+        notes,
+        images: [...previewBuffers.solution],
+        grade: "",
+        comment: "",
+        createdAt: new Date().toLocaleString("ar-EG")
+      });
+
+      const res = saveData(DB.submissions, subs);
+      if (!res.ok) {
+        msg.className = "msg err";
+        msg.textContent = "مساحة التخزين ممتلئة؛ جرّب إرسال صور أقل في المرة الواحدة.";
+        return;
+      }
+
+      previewBuffers.solution = [];
+      document.getElementById("subTitleInput").value = "";
+      document.getElementById("subNotesInput").value = "";
+      document.getElementById("subImagesInput").value = "";
+      document.getElementById("selectedImagesPreview").innerHTML = "";
+      msg.className = "msg ok";
+      msg.textContent = "تم إرسال صور حل التكليف بنجاح.";
+      renderAll();
+    }
+
+    function evaluateSubmission(subId) {
+      const grade = document.getElementById("gr-" + subId).value.trim();
+      const comment = document.getElementById("cm-" + subId).value.trim();
+      const subs = loadData(DB.submissions, []);
+      const idx = subs.findIndex((s) => s.id === subId);
+      if (idx !== -1) {
+        subs[idx].grade = grade;
+        subs[idx].comment = comment;
+        saveData(DB.submissions, subs);
+        renderAll();
+      }
+    }
+
+    function renderSessionBar() {
+      const bar = document.getElementById("sessionBar");
+      const sess = getSession();
+      if (!sess) {
+        bar.innerHTML = `<span class="muted">غير مسجل</span>`;
+        return;
+      }
+
+      const tag = sess.role === "teacher"
+        ? `المدرس: ${sess.name}`
+        : `الطالب: ${sess.name}`;
+
+      bar.innerHTML = `
+        <span class="session-badge">${tag}</span>
+        <button class="logout-btn" onclick="logoutUser()">تسجيل خروج</button>
+      `;
+    }
+
+    function renderTeacherLoginPage() {
+      const alreadySaved = localStorage.getItem(DB.teacherPassSaved) === "true";
+      const savedName = localStorage.getItem(DB.teacherNameSaved) || "";
+      const nameInp = document.getElementById("trNameInput");
+      if (savedName && !nameInp.value) {
+        nameInp.value = savedName;
+      }
+
+      const sub = document.getElementById("teacherAuthSub");
+      const passGroup = document.getElementById("trPassFieldGroup");
+      const btn = document.getElementById("trSubmitBtn");
+
+      if (!alreadySaved) {
+        passGroup.style.display = "block";
+        sub.textContent = "اكتب اسمك وكلمة السر ليتم حفظها مرة واحدة فقط.";
+        btn.textContent = "حفظ كلمة السر ودخول المدرس";
+      } else {
+        passGroup.style.display = "none";
+        sub.textContent = "تم حفظ كلمة السر مسبقاً؛ اكتب اسمك فقط واضغط دخول مباشرة.";
+        btn.textContent = "دخول المدرس مباشرة";
+      }
+    }
+
+    function renderClickableImages(imgs, galleryKey, altText) {
+      if (!imgs || !imgs.length) return "";
+      galleryStore[galleryKey] = imgs;
+      return `
+        <div class="imgs-row">
+          ${imgs
+            .map(
+              (img, i) =>
+                `<img src="${img}" alt="${altText}" onclick="openGallery('${galleryKey}', ${i})" title="اضغط لفتح الصورة والتنقل" />`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderAssignmentCards(assignments, emptyText, scopePrefix) {
+      if (!assignments.length) {
+        return `<p class="muted" style="margin-top:8px;">${emptyText}</p>`;
+      }
+      return assignments
+        .map(
+          (a) => `
+            <div class="item-box">
+              <strong>${a.title}</strong>
+              <div class="muted">بواسطة: ${a.teacherName || "مستر جورجيوس"} • ${a.createdAt}</div>
+              ${a.questions ? `<div class="questions-box">${a.questions}</div>` : ""}
+              ${renderClickableImages(a.images, `${scopePrefix}_assign_${a.id}`, "صورة سؤال التكليف")}
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderStudentBoard() {
+      const sess = getSession();
+      if (!sess || sess.role !== "student") return;
+
+      document.getElementById("stBoardTitle").textContent = `أهلاً بك يا ${sess.name}`;
+      document.getElementById("stBoardSub").textContent = `المرحلة: ${sess.stage || "منصة الشباب"} • الكود: ${sess.id}`;
+
+      const assignments = loadData(DB.assignments, []);
+      const assignListEl = document.getElementById("studentAssignmentsList");
+      const selectEl = document.getElementById("subAssignSelect");
+
+      assignListEl.innerHTML = renderAssignmentCards(
+        assignments,
+        "لم يرفع مستر جورجيوس صور تكليفات بعد.",
+        "st"
+      );
+      selectEl.innerHTML = assignments.length
+        ? assignments.map((a) => `<option value="${a.id}">${a.title}</option>`).join("")
+        : `<option value="">تكليف عام</option>`;
+
+      const mySubs = loadData(DB.submissions, []).filter((s) => s.studentId === sess.id);
+      const mySubsEl = document.getElementById("mySubmissionsList");
+
+      if (!mySubs.length) {
+        mySubsEl.innerHTML = `<p class="muted" style="margin-top:8px;">لم تقم بتسليم أي تكليفات بعد.</p>`;
+        return;
+      }
+
+      mySubsEl.innerHTML = mySubs
+        .map(
+          (s) => `
+            <div class="item-box">
+              <strong>${s.title}</strong> <span class="muted">(${s.assignTitle})</span>
+              <div class="muted">${s.createdAt}</div>
+              ${s.notes ? `<p style="margin-top:6px;">${s.notes}</p>` : ""}
+              ${renderClickableImages(s.images, `st_sub_${s.id}`, "صورة التسليم")}
+              ${
+                s.grade || s.comment
+                  ? `<div class="badge-eval">التقييم: ${s.grade || "تم التقييم"} ${s.comment ? "— " + s.comment : ""}</div>`
+                  : `<div class="muted" style="margin-top:8px;">بانتظار مراجعة مستر جورجيوس</div>`
+              }
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderTeacherBoard() {
+      const sess = getSession();
+      if (!sess || sess.role !== "teacher") return;
+
+      document.getElementById("trBoardTitle").textContent = `مرحباً ${sess.name}`;
+      document.getElementById("trBoardSub").textContent = "رفع صور أسئلة التكليف ومراجعة صور تسليمات الطلاب وتقييمها";
+
+      const assignments = loadData(DB.assignments, []);
+      document.getElementById("teacherAssignmentsList").innerHTML = renderAssignmentCards(
+        assignments,
+        "لم يتم نشر تكليفات أو صور أسئلة بعد.",
+        "tr"
+      );
+
+      const subs = loadData(DB.submissions, []);
+      const tSubsEl = document.getElementById("teacherSubmissionsList");
+      if (!subs.length) {
+        tSubsEl.innerHTML = `<p class="muted" style="margin-top:8px;">لا توجد تسليمات بالصور من الطلاب حتى الآن.</p>`;
+        return;
+      }
+
+      tSubsEl.innerHTML = subs
+        .map(
+          (s) => `
+            <div class="item-box">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <strong>${s.studentName} — <span style="color:var(--accent);">${s.title}</span></strong>
+                <span class="muted">${s.createdAt}</span>
+              </div>
+              <div class="muted">التكليف: ${s.assignTitle}</div>
+              ${s.notes ? `<p style="margin-top:6px;">${s.notes}</p>` : ""}
+              ${renderClickableImages(s.images, `tr_sub_${s.id}`, "صورة حل الطالب")}
+
+              <div class="grid-2" style="margin-top:12px;">
+                <div>
+                  <label for="gr-${s.id}">الدرجة / التقدير</label>
+                  <input id="gr-${s.id}" type="text" value="${s.grade || ""}" placeholder="مثال: 10 / 10" />
+                </div>
+                <div>
+                  <label for="cm-${s.id}">ملاحظة المدرس</label>
+                  <input id="cm-${s.id}" type="text" value="${s.comment || ""}" placeholder="مثال: ممتاز جداً" />
+                </div>
+              </div>
+              <button class="btn btn-primary" style="margin-top:10px;" onclick="evaluateSubmission('${s.id}')">حفظ التقييم</button>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      renderSessionBar();
+      renderTeacherLoginPage();
+      renderStudentBoard();
+      renderTeacherBoard();
+    }
+
+    setupLinkAndFavicon();
+    renderAll();
+  </script>
+</body>
+</html>
